@@ -134,8 +134,8 @@ echo dsh-keep-awake > /sys/power/wake_unlock
 - 使用到的服务均为当前 DSH Host 公开服务；不 import 任何 `@deepseek-ai/*` 包，因此不需要构建、不受 profile 依赖树影响；
 - Node.js ≥ 20（Host 半边仅用 `node:fs`）；浏览器半边只依赖 DSH 自带的 `react` 与
   `slots` / `configForms` / `locale` 服务，不额外打包依赖；
-- 浏览器半边在页面加载时随 profile 一起启动（`dsh.client.immediately: true`），
-  因此**第一次装上或升级后需要刷新页面**（Host 重启则会自动带上）。
+- 浏览器半边在页面加载时随 profile 一起启动（`dsh.client.immediately: true`），并在 `dsh.client.inject`
+  声明 locale、settings、plugin-manager 依赖，以取得对应的 UI 插槽服务；第一次装上或升级后需要刷新页面（Host 重启则会自动带上）。
 
 ## 开发与测试
 

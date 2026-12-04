@@ -169,7 +169,15 @@ test('package.json declares the browser half and ships it', () => {
   const pkg = JSON.parse(read('package.json'))
   assert.equal(pkg.version, '0.3.0')
   assert.equal(pkg.exports['./client'], './client.js')
-  assert.deepEqual(pkg.dsh.client, { platform: 'web', immediately: true })
+  assert.deepEqual(pkg.dsh.client, {
+    inject: [
+      '@deepseek-ai/dsh-client-locale',
+      '@deepseek-ai/dsh-client-ui-settings',
+      '@deepseek-ai/dsh-client-ui-plugin-manager',
+    ],
+    platform: 'web',
+    immediately: true,
+  })
   assert.equal(pkg.dsh.bundle.patch, './cordis.patch.yml')
   assert.ok(pkg.files.includes('client.js'), 'client.js 必须在 files 白名单里，否则安装后取不到')
   assert.match(pkg.scripts.check, /node --check client\.js/)

@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- 修复：在 `dsh.client.inject` 中声明 locale、settings 与 plugin-manager 依赖，确保 Web 半边获得插槽服务并注册通用设置及插件配置入口。
+
 ## 0.3.0 — 2026-12-04
 
 - 新增：浏览器半边 `client.js`（`dsh.client.platform = "web"`），注册两个官方插槽：
