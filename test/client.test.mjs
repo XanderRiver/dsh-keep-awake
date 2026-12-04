@@ -103,7 +103,7 @@ test('client half registers both entry points and the keep-awake namespace', () 
   const record = { injected: [], slots: [], locales: [], namespaces: [], writes: [], effects: [] }
   const controller = spyController(record)
 
-  assert.deepEqual([...half.inject], ['slots', 'configForms'])
+  assert.deepEqual([...half.inject], ['slots', 'configForms', 'locale'])
   half.apply(makeContext(record, controller))
 
   assert.deepEqual(record.namespaces, ['keep-awake'])

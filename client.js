@@ -235,7 +235,7 @@
       const React = require('react')
       const components = createComponents(React)
       return {
-        inject: ['slots', 'configForms'],
+        inject: ['slots', 'configForms', 'locale'],
         apply(ctx) {
           register(ctx, components)
         },
