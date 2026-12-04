@@ -89,6 +89,7 @@
 - 审批挂起时不持锁（`ignoreParkedAgents`）；
 - job 注册/结算事件驱动锁的获取与释放；
 - 内核节点不存在时 inert 且只警告一次；
+- `manualHold` 的 volatile 解包，以及手动开（空闲也持锁）/ 关（回到自动判断并释放）；
 - 卸载时释放。
 
 测试不依赖 DSH、root 或真实 sysfs。
