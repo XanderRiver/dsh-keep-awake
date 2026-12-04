@@ -54,7 +54,14 @@
 
 ## 设置页与手动开关
 
-插件导出了 `Config`（schemastery），DSH 的 settings 服务会据此为「通用设置」自动生成一张表单；表单只收录 **volatile** 字段，所以页面上只有 `manualHold` 一个开关，其余字段仍通过 patch 文档调整。
+插件导出了 `Config`（schemastery），DSH 的 settings 服务会据此生成 volatile 表单数据；但「通用设置」**不会自动列出**插件的 Config namespace，需要一个 Browser half 注册 `settings.general.item` 才有人渲染。本插件因此提供 `client.js`（`dsh.client.platform = "web"`），把同一个开关注册到两处：
+
+- `settings.general.item`（id `keep-awake`，order 25）：通用设置里的「保持唤醒」行；
+- `plugins.row.config`（key `dsh-keep-awake#keep-awake`）：插件页 keep-awake 行详情页的配置卡。
+
+两边都通过 `ctx.configForms.get('keep-awake')` 拿到同一个 `ConfigFormController`，
+`getSnapshot().value.manualHold` 显示状态，`set('manualHold', next)` 走 volatile 写入。
+表单只收录 **volatile** 字段，所以界面里只有 `manualHold`，其余字段仍通过 patch 文档调整。
 
 读取方式：`manualHold` 在 `apply` 里以 volatile 引用（`{ get() }`）的形式到达，插件保存该引用并在每次判定时 `get() === true`；配置被表单改写时 DSH 会派发 `loader/volatile-update`（限本插件 fiber），插件收到后立即重新评估——开锁即刻持锁、关锁走正常宽限释放。普通字段（如 `releaseDelayMs`）改动会重启插件，`apply` 重新建立状态。
 

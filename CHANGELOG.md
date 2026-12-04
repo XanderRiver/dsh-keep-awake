@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.3.0 — 2026-12-04
+
+- 新增：浏览器半边 `client.js`（`dsh.client.platform = "web"`），注册两个官方插槽：
+  「通用设置 → 保持唤醒」（`settings.general.item`）与「插件 → keep-awake → 配置」（`plugins.row.config`，key `dsh-keep-awake#keep-awake`）。
+- 修复：0.2.0 的「手动保持唤醒锁」开关在界面上**根本不存在**——Host-only 插件不会被 DSH 自动渲染配置 UI，
+  通用设置只渲染内置偏好行，插件页的配置入口也要求插件自己注册插槽。README 原先的描述是错的，已更正。
+- 新增：`test/client.test.mjs`（4 个用例：插槽注册、开关渲染与写回、unavailable 时禁用、manifest 契约）。
+- 变更：`npm run check` 同时检查 `index.js` 与 `client.js`。
+
 ## 0.2.0 — 2026-12-04
 
 - 新增：通用设置页里的「手动保持唤醒锁」开关（`manualHold`，volatile），打开后无视任务状态持续持锁；切换即时生效、不重启插件。
