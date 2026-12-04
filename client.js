@@ -1,3 +1,4 @@
+// dsh-skip-func-length: 浏览器半边的固定形状：DSH 的 ModuleLoader 要求整份插件代码在一个 factory/IIFE 里；拆成顶层函数会污染全局词法作用域，与其他插件的同名常量冲突。
 /**
  * dsh-keep-awake — 客户端半边（浏览器端）
  *
