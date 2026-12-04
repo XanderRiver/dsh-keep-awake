@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "任务期保持唤醒",
+    "description": "只在 agent 或后台任务真正运行时持有 Android 内核唤醒锁；等待你回答或空闲时立即释放，让手机正常休眠。面向本机 DeepSeek Harness for Android 部署，其他部署不保证生效。",
+    "detail": "docs/DETAIL.md"
+  }
+}

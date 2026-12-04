@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="Keep awake">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#241a0a"/>
+      <stop offset="1" stop-color="#0b0803"/>
+    </linearGradient>
+    <linearGradient id="iris" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffd97d"/>
+      <stop offset="1" stop-color="#ee9f22"/>
+    </linearGradient>
+    <linearGradient id="bolt" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff3c4"/>
+      <stop offset="1" stop-color="#ffb830"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="4" y="4" width="120" height="120" rx="28" fill="url(#bg)"/>
+  <rect x="4.75" y="4.75" width="118.5" height="118.5" rx="27.25" fill="none" stroke="#8a6524" stroke-opacity=".45" stroke-width="1.5"/>
+
+  <!-- morning rays: the device is awake -->
+  <g stroke="#ffd163" stroke-width="4.5" stroke-linecap="round" opacity=".9">
+    <path d="M64 24v-9"/>
+    <path d="M40 29l-6-7"/>
+    <path d="M88 29l6-7"/>
+  </g>
+
+  <!-- open eye -->
+  <path d="M21 68c10.8-14.9 26.2-22.4 43-22.4S96.2 53.1 107 68c-10.8 14.9-26.2 22.4-43 22.4S31.8 82.9 21 68z"
+        fill="#3b2a10" stroke="url(#iris)" stroke-width="4.5" stroke-linejoin="round"/>
+  <circle cx="64" cy="68" r="17" fill="url(#iris)"/>
+  <circle cx="64" cy="68" r="8.5" fill="#261805"/>
+  <circle cx="58" cy="62" r="3.6" fill="#fff9e6" opacity=".95"/>
+
+  <!-- a spark under the eye: work in flight, not a locked-forever lock -->
+  <path d="M68 96l-10 14h7l-3 10 12-15h-7.5z" fill="url(#bolt)"/>
+</svg>

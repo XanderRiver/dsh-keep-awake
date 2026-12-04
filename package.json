@@ -1,0 +1,60 @@
+{
+  "name": "dsh-keep-awake",
+  "version": "0.2.0",
+  "description": "DSH for Android plugin for XanderRiver's DeepSeek Harness for Android deployment (KernelSU/Magisk container): hold the Android kernel wake lock only while agents or background jobs are running, and release it while DSH waits for you or is idle. Other deployments are not supported.",
+  "type": "module",
+  "license": "MIT",
+  "author": {
+    "name": "XanderRiver",
+    "url": "https://github.com/XanderRiver"
+  },
+  "homepage": "https://github.com/XanderRiver/dsh-keep-awake",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/XanderRiver/dsh-keep-awake.git"
+  },
+  "bugs": {
+    "url": "https://github.com/XanderRiver/dsh-keep-awake/issues"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "exports": {
+    ".": "./lib/index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "lib/",
+    "index.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "docs/DETAIL.md",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "check": "node --check index.js"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "dsh-for-android",
+    "deepseek-harness",
+    "android",
+    "wake-lock",
+    "wakelock",
+    "kernelsu",
+    "magisk",
+    "keep-awake"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "main": "lib/index.js"
+}

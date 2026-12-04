@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Keep awake",
+    "description": "Holds the Android kernel wake lock only while agents or background jobs are running, and releases it when DSH waits for you or is idle. Built for this DeepSeek Harness for Android deployment; other deployments are not supported.",
+    "detail": "docs/DETAIL.md"
+  }
+}

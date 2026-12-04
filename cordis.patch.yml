@@ -1,0 +1,17 @@
+# dsh-keep-awake — bundle patch.
+#
+# Host-only plugin: it registers no tools, no prompt section and no commands.
+# It observes DSH activity and mirrors it onto the Android kernel wake source
+# named in `lockName`, so the device sleeps only when DSH has nothing to do.
+#
+# All keys are optional; the values below are the defaults, listed for
+# discoverability. Delete a key to fall back to its default.
+- insert:
+    - id: keep-awake
+      name: dsh-keep-awake
+      config:
+        manualHold: false
+        lockName: dsh-keep-awake
+        releaseDelayMs: 1500
+        reconcileMs: 15000
+        ignoreParkedAgents: true
